@@ -16,7 +16,7 @@ Each guard's action is `block`, `redact` (replaced with `[REDACTED:RULE]`) or `w
 ## Install
 
 ```bash
-pip install guardkit            # once published to PyPI
+pip install guardkit            # from PyPI
 pip install -e .                # or from a clone of this repo
 ```
 
