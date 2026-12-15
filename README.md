@@ -13,6 +13,21 @@ dependency (PyYAML). Put it before the model (input) and after it (output).
 
 Each guard's action is `block`, `redact` (replaced with `[REDACTED:RULE]`) or `warn`.
 
+## How guardkit compares
+
+`guardkit` is designed as a fast, deterministic first-line filter rather than a full dialog-orchestration framework:
+
+| Dimension | `guardkit` | NeMo Guardrails | Guardrails AI |
+| :--- | :--- | :--- | :--- |
+| **Execution model** | Fully offline, deterministic Python | Dialog rails (Colang) + LLM/classifier calls | Validator Hub + optional LLM/ML validators |
+| **Core dependencies** | 1 (`PyYAML`) | Multi-package runtime + model/LLM config | Validator Hub packages + model/API deps |
+| **Measured per-prompt latency** | `0.46 ms` (rules) / `0.64 ms` (model) / `1.18 ms` (both)* | Depends on configured rail & LLM backend | Depends on selected hub validators |
+| **Indian PII checksums** | Built-in Verhoeff (Aadhaar), PAN, Luhn (card) | Custom rail required | External/custom validator |
+| **MCP server** | Built-in (`guardkit-mcp`) | External integration | External integration |
+| **Best fit** | Low-latency offline PII/secrets redaction & baseline injection layer | Programmable multi-turn conversational policy flows | Composable structured-output & hub validator pipelines |
+
+\*Measured on 15,140 prompts in `results_external.json` (CPU, pure Python).
+
 ## Install
 
 ```bash
