@@ -1,5 +1,7 @@
 # guardkit
 
+**[Try it online](https://ashishdhillon.github.io/guardkit/)** — offline LLM guardrails playground (PII/Indian IDs, secrets, prompt injection, topics, JSON validation). Runs locally in your browser; nothing is sent anywhere.
+
 Offline, deterministic guardrails for LLM apps. No API calls, no model downloads, one
 dependency (PyYAML). Put it before the model (input) and after it (output).
 
@@ -147,6 +149,7 @@ positives. On 15,140 real prompts, 166 card-shaped digit strings shrank to 9 aft
   patterns), opt-in, and will miss and mis-flag. Phone and PIN code patterns favour India.
 - The classifier was trained on synthetic data and evaluated on author-written examples.
 - The bundled HTTP service has no authentication or TLS. Run it behind your own gateway.
+- This is an engineering tool, not legal advice. Check the Act and Rules text and talk to a privacy or legal professional before relying on it.
 
 ## Related projects
 
