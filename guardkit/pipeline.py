@@ -28,7 +28,7 @@ class Stage:
         findings.sort(key=lambda f: (f.start, -(f.end - f.start)))
         worst = max((ACTION_RANK[f.action] for f in findings), default=0)
         action = {v: k for k, v in ACTION_RANK.items()}[worst]
-        return Result(action, _redact(text, findings) if action != "block" else text, findings)
+        return Result(action, _redact(text, findings), findings)
 
 
 def _redact(text: str, findings: List[Finding]) -> str:
